@@ -14,7 +14,7 @@ commodities:
     records: []
 
   copper:
-    display_name: 沪铜 · 进口价差回归台账
+    display_name: 沪铜 · 进口价差观察台账
     empty_hint: 暂无历史模型回归记录。
     records:
       - id: CU-20261228-01

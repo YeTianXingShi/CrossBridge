@@ -177,7 +177,7 @@ def _build_review_context(
                 "code": s.code,
                 "name": s.name,
                 "bar_color": s.bar_color,
-                "display_name": lcfg.get("display_name", f"{s.name} · 进口价差台账"),
+                "display_name": lcfg.get("display_name", f"{s.name} · 进口价差观察台账"),
                 "pill": pill,
                 "pill_tone": pill_tone,
                 "rows": formatted_rows,
