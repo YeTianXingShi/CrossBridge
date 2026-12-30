@@ -1,0 +1,1214 @@
+{
+  "generated_at": "2026-12-30T10:27:09",
+  "commodities": {
+    "silver": {
+      "key": "silver",
+      "name": "白银",
+      "card_title": "白银价差",
+      "slide_title": "白银 · 进出口双向价差",
+      "short_char": "银",
+      "code": "AG",
+      "unit_short": "元/kg",
+      "unit_full": "元/千克",
+      "decimals": 0,
+      "y_decimals": 0,
+      "bar_color": "#DC2626",
+      "badge_bg": "#FEF2F2",
+      "badge_border": "#FECACA",
+      "badge_text": "#B91C1C",
+      "sheet_name": "白银_境内外日线价差_T+0 (1)",
+      "near_contract": "沪2612-美2612",
+      "far_contract": "沪2704-美2703",
+      "points": [
+        {
+          "date": "2026-09-28",
+          "near_export": 1716.8203,
+          "near_import": -11.9959,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-09-29",
+          "near_export": 1730.1998,
+          "near_import": 24.7558,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-09-30",
+          "near_export": 1773.5701,
+          "near_import": 56.4742,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-08",
+          "near_export": 1671.392,
+          "near_import": 15.113,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-09",
+          "near_export": 1728.9457,
+          "near_import": 40.3686,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-12",
+          "near_export": 1720.3926,
+          "near_import": 18.6136,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-15",
+          "near_export": 1605.0266,
+          "near_import": 37.49,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-16",
+          "near_export": 1632.8141,
+          "near_import": 21.31,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-19",
+          "near_export": 1626.3763,
+          "near_import": 17.2852,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-20",
+          "near_export": 1618.0167,
+          "near_import": 11.8688,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-21",
+          "near_export": 1630.1615,
+          "near_import": 38.7225,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-22",
+          "near_export": 1592.5807,
+          "near_import": 30.3162,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-23",
+          "near_export": 1547.7629,
+          "near_import": 44.802,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-26",
+          "near_export": 1526.4905,
+          "near_import": 29.4743,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-27",
+          "near_export": 1472.539,
+          "near_import": 4.5191,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-28",
+          "near_export": 1521.5202,
+          "near_import": 16.2935,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-29",
+          "near_export": 1396.0918,
+          "near_import": -71.3362,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-30",
+          "near_export": 1246.7347,
+          "near_import": -163.2798,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-02",
+          "near_export": 1171.311,
+          "near_import": -221.5985,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-03",
+          "near_export": 1168.6638,
+          "near_import": -198.3299,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-04",
+          "near_export": 1331.1719,
+          "near_import": -110.3758,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-06",
+          "near_export": 1337.5571,
+          "near_import": -96.5305,
+          "far_export": 1340.9757,
+          "far_import": -100.4675
+        },
+        {
+          "date": "2026-11-09",
+          "near_export": 1359.8316,
+          "near_import": -101.5202,
+          "far_export": 1360.8405,
+          "far_import": -107.9203
+        },
+        {
+          "date": "2026-11-10",
+          "near_export": 1343.4924,
+          "near_import": -131.0336,
+          "far_export": 1329.3107,
+          "far_import": -154.9889
+        },
+        {
+          "date": "2026-11-11",
+          "near_export": 1363.0989,
+          "near_import": -112.1282,
+          "far_export": 1371.8543,
+          "far_import": -110.1647
+        },
+        {
+          "date": "2026-11-13",
+          "near_export": 1240.4325,
+          "near_import": -152.7213,
+          "far_export": 1228.733,
+          "far_import": -166.6889
+        },
+        {
+          "date": "2026-11-18",
+          "near_export": 1158.814,
+          "near_import": -104.7476,
+          "far_export": 1188.4703,
+          "far_import": -96.1286
+        },
+        {
+          "date": "2026-11-19",
+          "near_export": 1083.2205,
+          "near_import": -177.4909,
+          "far_export": 1097.9632,
+          "far_import": -168.1115
+        },
+        {
+          "date": "2026-11-20",
+          "near_export": 998.7694,
+          "near_import": -173.6005,
+          "far_export": 1015.4671,
+          "far_import": -161.4922
+        },
+        {
+          "date": "2026-11-23",
+          "near_export": 1037.7795,
+          "near_import": -145.5092,
+          "far_export": 1034.0893,
+          "far_import": -156.3091
+        },
+        {
+          "date": "2026-11-24",
+          "near_export": 1012.6294,
+          "near_import": -163.2687,
+          "far_export": 1025.901,
+          "far_import": -154.1219
+        },
+        {
+          "date": "2026-11-25",
+          "near_export": 797.1427,
+          "near_import": -295.9581,
+          "far_export": 828.3164,
+          "far_import": -275.3333
+        },
+        {
+          "date": "2026-11-26",
+          "near_export": 802.0309,
+          "near_import": null,
+          "far_export": 820.8678,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-27",
+          "near_export": 994.27,
+          "near_import": -236.9249,
+          "far_export": 1075.4928,
+          "far_import": -150.6031
+        },
+        {
+          "date": "2026-11-30",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1133.9862,
+          "far_import": -92.4356
+        },
+        {
+          "date": "2026-12-01",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1062.3605,
+          "far_import": -158.9137
+        },
+        {
+          "date": "2026-12-02",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1021.0467,
+          "far_import": -185.0872
+        },
+        {
+          "date": "2026-12-03",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1166.0514,
+          "far_import": -110.6719
+        },
+        {
+          "date": "2026-12-04",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1040.4811,
+          "far_import": -161.9564
+        },
+        {
+          "date": "2026-12-14",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 996.3035,
+          "far_import": -206.417
+        },
+        {
+          "date": "2026-12-15",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1006.2957,
+          "far_import": -181.6059
+        },
+        {
+          "date": "2026-12-16",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1013.9559,
+          "far_import": -167.9055
+        },
+        {
+          "date": "2026-12-17",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1068.7625,
+          "far_import": -139.3584
+        },
+        {
+          "date": "2026-12-18",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1034.9714,
+          "far_import": -160.5124
+        },
+        {
+          "date": "2026-12-22",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 972.4654,
+          "far_import": -187.4641
+        },
+        {
+          "date": "2026-12-23",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1011.273,
+          "far_import": -145.4661
+        },
+        {
+          "date": "2026-12-24",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1049.6159,
+          "far_import": -134.474
+        },
+        {
+          "date": "2026-12-28",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1016.0,
+          "far_import": -148.0
+        },
+        {
+          "date": "2026-12-29",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 1006.0,
+          "far_import": -167.0
+        },
+        {
+          "date": "2026-12-30",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 995.0,
+          "far_import": -156.0
+        }
+      ],
+      "latest_date": "2026-12-30",
+      "latest_import": -156.0,
+      "latest_export": 995.0,
+      "prev_import": -167.0,
+      "prev_export": 1006.0,
+      "import_percentile": 37,
+      "import_y_min": -359.395914,
+      "import_y_max": 141.057952,
+      "export_y_min": 621.385768,
+      "export_y_max": 2007.912676,
+      "missing_weekdays": [
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-11-05",
+        "2026-11-12",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-21",
+        "2026-12-25"
+      ],
+      "null_cells": [
+        "2026-11-26 近月单边缺失",
+        "2026-11-26 远月单边缺失"
+      ]
+    },
+    "copper": {
+      "key": "copper",
+      "name": "铜",
+      "card_title": "沪铜价差",
+      "slide_title": "铜 · 进出口双向价差",
+      "short_char": "铜",
+      "code": "CU",
+      "unit_short": "元/吨",
+      "unit_full": "元/吨",
+      "decimals": 0,
+      "y_decimals": 0,
+      "bar_color": "#2563EB",
+      "badge_bg": "#EFF6FF",
+      "badge_border": "#BFDBFE",
+      "badge_text": "#1D4ED8",
+      "sheet_name": "铜_境内外日线价差_T+0 (1)",
+      "near_contract": "沪2612-美2612",
+      "far_contract": "沪2703-美2703",
+      "points": [
+        {
+          "date": "2026-09-28",
+          "near_export": 11104.9603,
+          "near_import": -1638.2948,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-09-29",
+          "near_export": 11638.6289,
+          "near_import": -1048.2494,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-09-30",
+          "near_export": 11850.2645,
+          "near_import": -908.3553,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-08",
+          "near_export": 11665.7038,
+          "near_import": -1093.0547,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-09",
+          "near_export": 11747.9502,
+          "near_import": -974.1163,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-12",
+          "near_export": 11272.8589,
+          "near_import": -1574.6694,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-15",
+          "near_export": 12021.6395,
+          "near_import": -495.8473,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-16",
+          "near_export": 12063.2834,
+          "near_import": -564.4898,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-19",
+          "near_export": 12052.1653,
+          "near_import": -564.0532,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-20",
+          "near_export": 12126.2954,
+          "near_import": -446.4862,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-21",
+          "near_export": 12381.5387,
+          "near_import": -150.2613,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-22",
+          "near_export": 12970.4918,
+          "near_import": 694.6008,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-23",
+          "near_export": 13289.6698,
+          "near_import": 991.6268,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-26",
+          "near_export": 12936.1725,
+          "near_import": 562.2749,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-27",
+          "near_export": 12447.7293,
+          "near_import": -23.4659,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-28",
+          "near_export": 11772.2712,
+          "near_import": -893.3336,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-29",
+          "near_export": 11504.3865,
+          "near_import": -1127.1433,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-30",
+          "near_export": 12491.1941,
+          "near_import": 65.9493,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-02",
+          "near_export": 12583.9114,
+          "near_import": 204.5199,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-03",
+          "near_export": 12706.7381,
+          "near_import": 565.614,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-04",
+          "near_export": 12340.5873,
+          "near_import": 142.7637,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-06",
+          "near_export": 13302.7751,
+          "near_import": 1466.6359,
+          "far_export": 10557.1667,
+          "far_import": -1383.7017
+        },
+        {
+          "date": "2026-11-09",
+          "near_export": 12809.418,
+          "near_import": 754.4423,
+          "far_export": 9996.4436,
+          "far_import": -2166.8188
+        },
+        {
+          "date": "2026-11-10",
+          "near_export": 12689.228,
+          "near_import": 630.3276,
+          "far_export": 9810.463,
+          "far_import": -2371.7769
+        },
+        {
+          "date": "2026-11-11",
+          "near_export": 12909.2452,
+          "near_import": 799.8244,
+          "far_export": 9924.1975,
+          "far_import": -2273.1568
+        },
+        {
+          "date": "2026-11-13",
+          "near_export": 14559.9444,
+          "near_import": 2779.3372,
+          "far_export": 9856.7361,
+          "far_import": -2028.2882
+        },
+        {
+          "date": "2026-11-18",
+          "near_export": 15483.3333,
+          "near_import": 4584.3691,
+          "far_export": 10663.0996,
+          "far_import": -521.6974
+        },
+        {
+          "date": "2026-11-19",
+          "near_export": 14019.8117,
+          "near_import": 3193.3873,
+          "far_export": 9950.5952,
+          "far_import": -960.2274
+        },
+        {
+          "date": "2026-11-20",
+          "near_export": 13940.631,
+          "near_import": 3392.513,
+          "far_export": 9663.3479,
+          "far_import": -972.8169
+        },
+        {
+          "date": "2026-11-23",
+          "near_export": 13910.9597,
+          "near_import": 3360.2844,
+          "far_export": 9821.0474,
+          "far_import": -819.3164
+        },
+        {
+          "date": "2026-11-24",
+          "near_export": 14136.1149,
+          "near_import": 3673.429,
+          "far_export": 10312.2778,
+          "far_import": -265.5712
+        },
+        {
+          "date": "2026-11-25",
+          "near_export": 12693.75,
+          "near_import": 2567.2375,
+          "far_export": 9255.3541,
+          "far_import": -955.4499
+        },
+        {
+          "date": "2026-11-26",
+          "near_export": 11135.4453,
+          "near_import": 645.1532,
+          "far_export": 9344.692,
+          "far_import": -1014.398
+        },
+        {
+          "date": "2026-11-27",
+          "near_export": 12441.4683,
+          "near_import": 1578.8591,
+          "far_export": 10652.4726,
+          "far_import": -111.206
+        },
+        {
+          "date": "2026-11-30",
+          "near_export": 11566.6534,
+          "near_import": 708.6184,
+          "far_export": 10170.0423,
+          "far_import": -489.9522
+        },
+        {
+          "date": "2026-12-01",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10237.4976,
+          "far_import": -369.5277
+        },
+        {
+          "date": "2026-12-02",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10724.0605,
+          "far_import": 54.1884
+        },
+        {
+          "date": "2026-12-03",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10821.1343,
+          "far_import": 11.7817
+        },
+        {
+          "date": "2026-12-04",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 9670.7063,
+          "far_import": -803.3018
+        },
+        {
+          "date": "2026-12-14",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 9125.0364,
+          "far_import": -1175.5089
+        },
+        {
+          "date": "2026-12-15",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 9194.7093,
+          "far_import": -942.0785
+        },
+        {
+          "date": "2026-12-16",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 9942.3214,
+          "far_import": -270.1768
+        },
+        {
+          "date": "2026-12-17",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10757.6217,
+          "far_import": 330.0125
+        },
+        {
+          "date": "2026-12-18",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10417.1798,
+          "far_import": -2.6868
+        },
+        {
+          "date": "2026-12-22",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10316.5926,
+          "far_import": -112.4504
+        },
+        {
+          "date": "2026-12-23",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10233.4061,
+          "far_import": -159.6511
+        },
+        {
+          "date": "2026-12-24",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10087.6505,
+          "far_import": -446.555
+        },
+        {
+          "date": "2026-12-28",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 11226.337,
+          "far_import": 829.211
+        },
+        {
+          "date": "2026-12-29",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10251.0,
+          "far_import": -211.0
+        },
+        {
+          "date": "2026-12-30",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 10443.0,
+          "far_import": 69.0
+        }
+      ],
+      "latest_date": "2026-12-30",
+      "latest_import": 69.0,
+      "latest_export": 10443.0,
+      "prev_import": -211.0,
+      "prev_export": 10251.0,
+      "import_percentile": 84,
+      "import_y_min": -3623.88318,
+      "import_y_max": 6253.844139999999,
+      "export_y_min": 7980.542958000001,
+      "export_y_max": 17009.324556,
+      "missing_weekdays": [
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-11-05",
+        "2026-11-12",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-21",
+        "2026-12-25"
+      ],
+      "null_cells": []
+    },
+    "platinum": {
+      "key": "platinum",
+      "name": "铂",
+      "card_title": "铂金价差",
+      "slide_title": "铂 · 进出口双向价差",
+      "short_char": "铂",
+      "code": "PT",
+      "unit_short": "元/g",
+      "unit_full": "元/克",
+      "decimals": 1,
+      "y_decimals": 1,
+      "bar_color": "#D97706",
+      "badge_bg": "#FFFBEB",
+      "badge_border": "#FDE68A",
+      "badge_text": "#B45309",
+      "sheet_name": "铂_境内外日线价差_T+0 (1)",
+      "near_contract": "广2612-美2701",
+      "far_contract": "广2702-美2704",
+      "points": [
+        {
+          "date": "2026-09-28",
+          "near_export": 48.1191,
+          "near_import": -0.7259,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-09-29",
+          "near_export": 48.1436,
+          "near_import": 0.3605,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-09-30",
+          "near_export": 48.8505,
+          "near_import": 0.9233,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-08",
+          "near_export": 47.8252,
+          "near_import": 1.373,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-09",
+          "near_export": 49.6154,
+          "near_import": 2.6094,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-12",
+          "near_export": 50.3743,
+          "near_import": 2.843,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-15",
+          "near_export": 47.2538,
+          "near_import": 2.2274,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-16",
+          "near_export": 48.3409,
+          "near_import": 2.6577,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-19",
+          "near_export": 49.344,
+          "near_import": 3.1152,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-20",
+          "near_export": 48.3235,
+          "near_import": 2.2155,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-21",
+          "near_export": 48.7642,
+          "near_import": 3.3311,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-22",
+          "near_export": 46.8856,
+          "near_import": 2.3197,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-23",
+          "near_export": 47.2021,
+          "near_import": 3.6264,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-26",
+          "near_export": 46.3534,
+          "near_import": 3.4214,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-27",
+          "near_export": 44.5563,
+          "near_import": 2.9441,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-28",
+          "near_export": 45.4292,
+          "near_import": 2.793,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-29",
+          "near_export": 45.0374,
+          "near_import": 2.9548,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-10-30",
+          "near_export": 42.1269,
+          "near_import": 2.0709,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-02",
+          "near_export": 41.1014,
+          "near_import": 1.3736,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-03",
+          "near_export": 41.8652,
+          "near_import": 2.1196,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-04",
+          "near_export": 43.3992,
+          "near_import": 2.6831,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-06",
+          "near_export": 44.5802,
+          "near_import": 2.3866,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-09",
+          "near_export": 45.784,
+          "near_import": 2.8559,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-10",
+          "near_export": 46.5221,
+          "near_import": 2.663,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-11",
+          "near_export": 46.7795,
+          "near_import": 3.0514,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-13",
+          "near_export": 45.498,
+          "near_import": 3.0202,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-18",
+          "near_export": 43.356,
+          "near_import": 3.4865,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-19",
+          "near_export": 41.077,
+          "near_import": 2.997,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-20",
+          "near_export": 38.7782,
+          "near_import": 2.2779,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-23",
+          "near_export": 39.5031,
+          "near_import": 3.3115,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-24",
+          "near_export": 38.675,
+          "near_import": 2.8697,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-25",
+          "near_export": 38.443,
+          "near_import": 3.9075,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-26",
+          "near_export": 43.2795,
+          "near_import": 7.7478,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-27",
+          "near_export": 44.5427,
+          "near_import": 7.1927,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-11-30",
+          "near_export": 42.4507,
+          "near_import": 5.4593,
+          "far_export": null,
+          "far_import": null
+        },
+        {
+          "date": "2026-12-01",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 37.3856,
+          "far_import": 0.8473
+        },
+        {
+          "date": "2026-12-02",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 34.0177,
+          "far_import": -2.666
+        },
+        {
+          "date": "2026-12-03",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 41.0411,
+          "far_import": 2.8264
+        },
+        {
+          "date": "2026-12-04",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 27.8345,
+          "far_import": -9.5575
+        },
+        {
+          "date": "2026-12-14",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 38.5539,
+          "far_import": 2.2129
+        },
+        {
+          "date": "2026-12-15",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 42.5516,
+          "far_import": 6.2234
+        },
+        {
+          "date": "2026-12-16",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 42.6164,
+          "far_import": 6.6281
+        },
+        {
+          "date": "2026-12-17",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 43.2234,
+          "far_import": 6.5794
+        },
+        {
+          "date": "2026-12-18",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 42.6614,
+          "far_import": 5.9769
+        },
+        {
+          "date": "2026-12-22",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 42.3502,
+          "far_import": 5.7487
+        },
+        {
+          "date": "2026-12-23",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 43.2469,
+          "far_import": 6.918
+        },
+        {
+          "date": "2026-12-24",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 45.734,
+          "far_import": 7.3104
+        },
+        {
+          "date": "2026-12-28",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 44.825,
+          "far_import": 6.6673
+        },
+        {
+          "date": "2026-12-29",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 44.36,
+          "far_import": 5.38
+        },
+        {
+          "date": "2026-12-30",
+          "near_export": null,
+          "near_import": null,
+          "far_export": 44.56,
+          "far_import": 6.21
+        }
+      ],
+      "latest_date": "2026-12-30",
+      "latest_import": 6.21,
+      "latest_export": 44.56,
+      "prev_import": 5.38,
+      "prev_export": 44.36,
+      "import_percentile": 84,
+      "import_y_min": -12.672453999999998,
+      "import_y_max": 11.901072,
+      "export_y_min": 23.777336,
+      "export_y_max": 55.783851999999996,
+      "missing_weekdays": [
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-11-05",
+        "2026-11-12",
+        "2026-11-16",
+        "2026-11-17",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-21",
+        "2026-12-25"
+      ],
+      "null_cells": []
+    }
+  }
+}

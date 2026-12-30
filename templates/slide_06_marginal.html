@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+  .marginal-list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .m-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .m-badge {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: #1E293B;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .m-text {
+    font-size: 31px;
+    line-height: 1.58;
+    color: #1E293B;
+    font-weight: 500;
+  }
+
+  .num-up {
+    color: #DC2626;
+    font-weight: 700;
+  }
+
+  .num-down {
+    color: #16A34A;
+    font-weight: 700;
+  }
+
+  .cal-section {
+    margin-top: 56px;
+  }
+
+  .highlight-heading.cal {
+    font-size: 39px;
+  }
+
+  .cal-list {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cal-row {
+    display: flex;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 2px dashed #D6CFC1;
+  }
+
+  .cal-date {
+    width: 124px;
+    flex-shrink: 0;
+    font-size: 29px;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.48;
+  }
+
+  .cal-text {
+    flex: 1;
+    font-size: 29px;
+    font-weight: 500;
+    color: #1E293B;
+    line-height: 1.5;
+  }
+
+  .as-of-note {
+    position: absolute;
+    left: 114px;
+    bottom: 40px;
+    font-size: 20px;
+    color: #94A3B8;
+  }
+{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">{{ marginal.title }}</h1>
+  <div class="page-subtitle">{{ marginal.subtitle }}</div>
+
+  <div class="marginal-list">
+    {% for item in marginal['items'] %}
+    <div class="m-row">
+      <div class="m-badge">{{ item.badge }}</div>
+      <div class="m-text">
+        {%- for seg in item.segments -%}
+          {%- if seg.tone == 'up' -%}<span class="num-up">{{ seg.text }}</span>
+          {%- elif seg.tone == 'down' -%}<span class="num-down">{{ seg.text }}</span>
+          {%- else -%}{{ seg.text }}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="cal-section">
+    <div class="highlight-heading cal">{{ marginal.calendar_title }}</div>
+    <div class="cal-list">
+      {% for ev in marginal.calendar %}
+      <div class="cal-row">
+        <div class="cal-date">{{ ev.date }}</div>
+        <div class="cal-text">{{ ev.text }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if marginal.data_as_of %}
+  <div class="as-of-note">数据口径：{{ marginal.data_as_of }} · 公开交易所及市场数据汇总</div>
+  {% endif %}
+{% endblock %}

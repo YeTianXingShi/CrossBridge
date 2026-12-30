@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+  .section-wrap {
+    margin-top: 30px;
+  }
+
+  .highlight-heading.compact {
+    font-size: 35px;
+  }
+
+  .ledger-stack {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .ledger-card {
+    padding: 22px 26px 20px;
+  }
+
+  .ledger-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .ledger-head.tight {
+    margin-bottom: 12px;
+  }
+
+  .ledger-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .c-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ledger-name {
+    font-size: 29px;
+    font-weight: 800;
+    color: #1E293B;
+  }
+
+  .ledger-code {
+    font-size: 20px;
+    font-weight: 700;
+    color: #94A3B8;
+    margin-left: 6px;
+  }
+
+  .ledger-pill {
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  .ledger-pill.converged {
+    background: #ECFDF5;
+    border: 1.6px solid #6EE7B7;
+    color: #047857;
+  }
+
+  .ledger-pill.observing {
+    background: #FFFBEB;
+    border: 1.6px solid #FCD34D;
+    color: #B45309;
+  }
+
+  .ledger-pill.empty {
+    background: #F1F5F9;
+    border: 1.6px solid #CBD5E1;
+    color: #64748B;
+  }
+
+  table.review-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .review-table th {
+    text-align: left;
+    font-size: 20px;
+    font-weight: 700;
+    color: #64748B;
+    padding: 10px 10px;
+    background: #F8F5EE;
+    border-bottom: 1.8px solid #E5DFD2;
+  }
+
+  .review-table th:first-child { border-radius: 8px 0 0 8px; }
+  .review-table th:last-child { border-radius: 0 8px 8px 0; text-align: right; }
+  .review-table th.num { text-align: right; }
+
+  .review-table td {
+    padding: 14px 10px;
+    font-size: 22px;
+    color: #1E293B;
+    border-bottom: 1.2px dashed #E6E0D4;
+    vertical-align: middle;
+  }
+
+  .review-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .review-table td.num {
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .cell-main {
+    font-weight: 700;
+    color: #1E293B;
+    font-size: 22px;
+  }
+
+  .cell-sub {
+    margin-top: 3px;
+    font-size: 18px;
+    color: #64748B;
+    font-weight: 500;
+  }
+
+  .conv-val {
+    color: #0D9488;
+    font-weight: 800;
+    font-size: 24px;
+  }
+
+  .obs-val {
+    color: #D97706;
+    font-weight: 800;
+    font-size: 22px;
+  }
+
+  .tag-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .tag-status.converged {
+    background: #DCFCE7;
+    color: #15803D;
+  }
+
+  .tag-status.observing {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+
+  .row-summary {
+    margin-top: 10px;
+    padding: 11px 16px;
+    background: #FAF7F0;
+    border-left: 4px solid #2563EB;
+    border-radius: 0 10px 10px 0;
+    font-size: 21px;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  .row-summary.amber {
+    border-left-color: #D97706;
+  }
+
+  .empty-box {
+    padding: 12px 16px;
+    background: #FAF8F3;
+    border-radius: 12px;
+    font-size: 22px;
+    line-height: 1.52;
+    color: #64748B;
+  }
+
+  .review-note {
+    margin-top: 26px;
+    max-width: 790px;
+    font-size: 34px;
+    line-height: 1.52;
+  }
+
+  .compliance-foot {
+    position: absolute;
+    left: 114px;
+    bottom: 34px;
+    max-width: 680px;
+    font-size: 18px;
+    line-height: 1.45;
+    color: #64748B;
+  }
+{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">{{ review.title }}</h1>
+  <div class="page-subtitle">{{ review.subtitle }}</div>
+
+  <div class="section-wrap">
+    <div class="highlight-heading compact">{{ review.section_title }}</div>
+  </div>
+
+  <div class="ledger-stack">
+    {% for c in cards %}
+    <div class="card ledger-card">
+      <div class="ledger-head {% if not c.rows %}tight{% endif %}">
+        <div class="ledger-title-group">
+          <div class="c-badge" style="background: {{ c.bar_color }};">{{ c.short_char }}</div>
+          <div>
+            <span class="ledger-name">{{ c.display_name }}</span>
+            <span class="ledger-code">{{ c.code }}</span>
+          </div>
+        </div>
+        <div class="ledger-pill {{ c.pill_tone }}">{{ c.pill }}</div>
+      </div>
+
+      {% if c.rows %}
+        <table class="review-table">
+          <thead>
+            <tr>
+              <th style="width: 27%;">合约 / 周期</th>
+              <th class="num" style="width: 17%;">起始锚点</th>
+              <th class="num" style="width: 17%;">回归 / 现值</th>
+              <th class="num" style="width: 25%;">理论收敛</th>
+              <th style="width: 14%;">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in c.rows %}
+            <tr>
+              <td>
+                <div class="cell-main">{{ r.contract_pair }}</div>
+                <div class="cell-sub">{{ r.period }} · {{ r.holding_days }}</div>
+              </td>
+              <td class="num">{{ r.start_spread }}</td>
+              <td class="num">{{ r.end_spread }}</td>
+              <td class="num">
+                <span class="{% if r.status == 'converged' %}conv-val{% else %}obs-val{% endif %}">{{ r.convergence_str }}</span>
+              </td>
+              <td style="text-align: right;">
+                <span class="tag-status {{ r.status }}">{{ r.status_label }}</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% if c.rows[0].summary %}
+          <div class="row-summary {% if c.key == 'platinum' %}amber{% endif %}">
+            {{ c.rows[0].summary }}
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="empty-box">{{ c.empty_hint }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="handwritten-note review-note">{{ review.note }}</div>
+  <div class="compliance-foot">{{ review.disclaimer }}</div>
+{% endblock %}

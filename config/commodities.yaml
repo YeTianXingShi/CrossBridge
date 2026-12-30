@@ -1,0 +1,77 @@
+# 三品种核心配置（元数据、Excel Sheet 映射、视觉配色、Phase 2 自动算价公式占位）
+commodities:
+  - key: silver
+    name: 白银
+    card_title: 白银价差
+    slide_title: 白银 · 进出口双向价差
+    short_char: 银
+    code: AG
+    sheet_keyword: 白银
+    unit_short: 元/kg
+    unit_full: 元/千克
+    decimals: 0
+    y_decimals: 0
+    bar_color: "#DC2626"
+    badge_bg: "#FEF2F2"
+    badge_border: "#FECACA"
+    badge_text: "#B91C1C"
+    # Phase 2 扩展：自动行情拉取与境内外价差校准公式参数占位
+    phase2_formula:
+      domestic_exchange: SHFE
+      domestic_symbol: AG
+      overseas_exchange: COMEX
+      overseas_symbol: SI
+      vat_rate: 0.13
+      unit_multiplier: 32.1507466  # oz -> kg
+      import_cost_offset: 0.0
+      export_cost_offset: 0.0
+
+  - key: copper
+    name: 铜
+    card_title: 沪铜价差
+    slide_title: 铜 · 进出口双向价差
+    short_char: 铜
+    code: CU
+    sheet_keyword: 铜
+    unit_short: 元/吨
+    unit_full: 元/吨
+    decimals: 0
+    y_decimals: 0
+    bar_color: "#2563EB"
+    badge_bg: "#EFF6FF"
+    badge_border: "#BFDBFE"
+    badge_text: "#1D4ED8"
+    phase2_formula:
+      domestic_exchange: SHFE
+      domestic_symbol: CU
+      overseas_exchange: COMEX
+      overseas_symbol: HG
+      vat_rate: 0.13
+      unit_multiplier: 2204.62262  # lb -> metric ton
+      import_cost_offset: 0.0
+      export_cost_offset: 0.0
+
+  - key: platinum
+    name: 铂
+    card_title: 铂金价差
+    slide_title: 铂 · 进出口双向价差
+    short_char: 铂
+    code: PT
+    sheet_keyword: 铂
+    unit_short: 元/g
+    unit_full: 元/克
+    decimals: 1
+    y_decimals: 1
+    bar_color: "#D97706"
+    badge_bg: "#FFFBEB"
+    badge_border: "#FDE68A"
+    badge_text: "#B45309"
+    phase2_formula:
+      domestic_exchange: GFEX
+      domestic_symbol: PT
+      overseas_exchange: NYMEX
+      overseas_symbol: PL
+      vat_rate: 0.13
+      unit_multiplier: 0.0321507466  # oz -> g (1 / 31.1034768)
+      import_cost_offset: 0.0
+      export_cost_offset: 0.0

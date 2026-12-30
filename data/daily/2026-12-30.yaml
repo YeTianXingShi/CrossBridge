@@ -1,0 +1,114 @@
+# 2026-12-30 每日生成配置（No.003）
+meta:
+  issue_no: "No.003"
+  date: "2026-12-30"
+  display_date: "2026.12.30"
+  window_label: "近3个月"
+  trading_days_label: "近 3 个月（66 交易日）"
+  excel_file: "data/raw/白银、铜、铂_境内外日线价差12.30.xlsx"
+  compliance_ribbon: "模拟推演 · 非投资建议"
+
+overview:
+  section_title: "今日三品种进出口窗口速览"
+  note_lines:
+    - "↑ 沪铜 12.28→12.29 进口回归已录复盘页，今日小幅回弹；铂金高位续留，右滑看双轨与复盘。"
+  status_pills:
+    silver: "无套利区间 · 暂无锚点"
+    copper: "回归复盘 · 留存历史 ◆"
+    platinum: "高位震荡 · 留存 ◆ 锚点"
+
+# 各品种图上标注的异动锚点（◆）
+# 说明：按用户要求，12.30 当日无新增 T 日锚点；铜保留 12.28 和 12.29 锚点且去掉 (T)；铂金保留 12.28。
+anchors:
+  silver: []
+  copper:
+    - date: "2026-12-28"
+      label: "12.28"
+      series: "far"
+      panel: "import"
+      label_pos: "top"
+    - date: "2026-12-29"
+      label: "12.29"
+      series: "far"
+      panel: "import"
+      label_pos: "bottom"
+  platinum:
+    - date: "2026-12-28"
+      label: "12.28"
+      series: "far"
+      panel: "import"
+      label_pos: "top"
+
+# 各品种图底部手写笔记与图例说明
+commodity_notes:
+  silver:
+    legend: "◆ 历史模型异动锚点"
+    note: "笔记：近月2612已向远月2704/2703移仓接续，12.30进口收窄至-156元/kg，仍处无套利观察期。"
+  copper:
+    legend: "◆ 历史模型异动锚点（12.28→12.29 回归参照）"
+    note: "笔记：12.28→12.29进口端完成约1,040点回归，12.30回弹至+69元/吨；历史双锚点已标 ◆。"
+  platinum:
+    legend: "◆ 历史模型异动锚点"
+    note: "笔记：广2702-美2704进口价差回升至+6.2元/g（分位84%），12.28锚点续留观察。"
+
+# 第 5 页：分品种合规复盘页配置
+review_page:
+  title: "模型价差回归复盘"
+  subtitle: "分品种历史锚点跟踪 · 模拟口径（不含税费与滑点）"
+  stamp: "复盘"
+  section_title: "分品种模拟回归与观察台账"
+  note: "笔记：沪铜 12.28→12.29 进口端完成约 1,040 点理论回归；今后各品种完整回归均分栏沉淀于本页。"
+  disclaimer: "※ 本页仅基于公开价差数据做历史模型推演复盘，未计入税费、滑点及汇率成本，不构成任何投资或交易建议。"
+
+# 第 6 页：今天变了什么（基于 2026-12-29 收盘 / 12-30 晨间最新交易所官方仓单与公开数据）
+marginal:
+  title: "今天变了什么"
+  subtitle: "只写三品种边际变化，不重复品种介绍"
+  stamp: "边际"
+  data_as_of: "2026-12-29 收盘官方仓单"
+  items:
+    - badge: "银"
+      # 使用 tokens 支持局部红/绿数字高亮（tone: normal | up(红) | down(绿)）
+      segments:
+        - {text: "上期所仓单增至 ", tone: "normal"}
+        - {text: "1,324", tone: "up"}
+        - {text: " 吨（日 ", tone: "normal"}
+        - {text: "+12.2", tone: "up"}
+        - {text: " 吨）；COMEX 注册仓单 ", tone: "normal"}
+        - {text: "7,217", tone: "down"}
+        - {text: " 万盎司（合格库日降 ", tone: "normal"}
+        - {text: "153.5", tone: "down"}
+        - {text: " 万盎司）。", tone: "normal"}
+    - badge: "铜"
+      segments:
+        - {text: "上期所仓单降至 ", tone: "normal"}
+        - {text: "6,662", tone: "down"}
+        - {text: " 吨（日 ", tone: "normal"}
+        - {text: "-827", tone: "down"}
+        - {text: " 吨）；LME 铜库存 ", tone: "normal"}
+        - {text: "35.08", tone: "down"}
+        - {text: " 万吨（日 ", tone: "normal"}
+        - {text: "-450", tone: "down"}
+        - {text: " 吨），境内外同步小幅去库。", tone: "normal"}
+    - badge: "铂"
+      segments:
+        - {text: "广期所仓单降至 ", tone: "normal"}
+        - {text: "2,507", tone: "down"}
+        - {text: " 千克（日 ", tone: "normal"}
+        - {text: "-26.0", tone: "down"}
+        - {text: " 千克）；NYMEX 注册仓单 ", tone: "normal"}
+        - {text: "69,978", tone: "down"}
+        - {text: " 盎司（30日 ", tone: "normal"}
+        - {text: "-30.2%", tone: "down"}
+        - {text: "）。", tone: "normal"}
+
+  calendar_title: "未来 5 日跨境交易关注日历"
+  calendar:
+    - date: "12.30"
+      text: "年末倒数第二个交易日 · 关注外盘复市后的比价修复与移仓"
+    - date: "12.31"
+      text: "国内上期所 / 广期所当晚无夜盘 · 盯防跨年外盘敞口"
+    - date: "01.01"
+      text: "境内外元旦同步休市（1 月 1 日至 1 月 3 日）"
+    - date: "01.04"
+      text: "2027 年首日境内外复市 · 关注跳空与仓单日报"

@@ -1,0 +1,51 @@
+# 持久化分品种合规复盘台账
+# 遵循证监会合规表述口径：仅记录历史模型锚点触发与价差回归过程，不使用“开仓/平仓/实盘收益”等字眼。
+# 今后任一品种完成新的回归周期或进入观察期，直接在对应品种 records 中追加条目即可自动渲染至第 5 页。
+
+commodities:
+  copper:
+    display_name: 沪铜 · 进口价差回归台账
+    empty_hint: 暂无历史模型回归记录。
+    records:
+      - id: CU-20261228-01
+        contract_pair: 沪2703-美2703
+        side: 进口价差
+        start_date: "2026-12-28"
+        start_label: "12.28"
+        end_date: "2026-12-29"
+        end_label: "12.29"
+        holding_days: "1 交易日"
+        start_spread: 829.211
+        end_spread: -211.0
+        convergence_points: 1040.211
+        unit: 元/吨
+        decimals: 0
+        status: converged      # converged | observing
+        status_label: 已收敛
+        summary: "12.28 进口溢价触及模型锚点，次日回落至负区间完成回归；12.30 回弹至 +69 元/吨。"
+
+  platinum:
+    display_name: 铂金 · 进口价差观察台账
+    empty_hint: 暂无已收敛记录。
+    records:
+      - id: PT-20261228-01
+        contract_pair: 广2702-美2704
+        side: 进口价差
+        start_date: "2026-12-28"
+        start_label: "12.28"
+        end_date: null
+        end_label: "观察中"
+        holding_days: "续留第 3 日"
+        start_spread: 6.6673
+        end_spread: null
+        convergence_points: null
+        unit: 元/g
+        decimals: 1
+        status: observing
+        status_label: 观察中
+        summary: "12.28 进口端锚点（+6.7 元/g）续留跟踪中，12.30 回升至 +6.2 元/g（分位 84%）。"
+
+  silver:
+    display_name: 白银 · 进口价差观察台账
+    empty_hint: "当前处于无套利观察区间（12.30 进口 -156 元/kg），暂未触发模型锚点；后续完成回归将分栏归档于此。"
+    records: []

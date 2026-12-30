@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+  .charts-stack {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .chart-card {
+    padding: 22px 28px 14px;
+  }
+
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .chart-title {
+    font-size: 29px;
+    font-weight: 800;
+    color: #1E293B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tri {
+    font-size: 21px;
+    color: #334155;
+  }
+
+  .val-import {
+    font-size: 30px;
+    font-weight: 800;
+    color: #DC2626;
+  }
+
+  .val-export {
+    font-size: 30px;
+    font-weight: 800;
+    color: #16A34A;
+  }
+
+  .legend-row {
+    margin-top: 20px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-diamond {
+    color: #0F3D91;
+    font-size: 22px;
+  }
+
+  .commodity-note {
+    margin-top: 24px;
+    max-width: 880px;
+    font-size: 35px;
+  }
+{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">{{ series.slide_title }}</h1>
+  <div class="page-subtitle">{{ meta.trading_days_label }} · 单位：{{ series.unit_full }}（模拟口径）</div>
+
+  <div class="charts-stack">
+    <div class="card chart-card">
+      <div class="chart-header">
+        <div class="chart-title"><span class="tri">▲</span>进口价差窗口（近3月）</div>
+        <div class="val-import">{{ import_value_str }}</div>
+      </div>
+      {{ import_svg | safe }}
+    </div>
+
+    <div class="card chart-card">
+      <div class="chart-header">
+        <div class="chart-title"><span class="tri">▼</span>出口价差窗口（近3月）</div>
+        <div class="val-export">{{ export_value_str }}</div>
+      </div>
+      {{ export_svg | safe }}
+    </div>
+  </div>
+
+  <div class="legend-row">
+    <span class="legend-diamond">◆</span>
+    <span>{{ legend | replace('◆ ', '') | replace('◆', '') }}</span>
+  </div>
+
+  <div class="handwritten-note commodity-note">{{ note }}</div>
+{% endblock %}

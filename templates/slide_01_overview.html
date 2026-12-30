@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+  .section-wrap {
+    margin-top: 46px;
+  }
+
+  .overview-cards {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .ov-card {
+    padding: 30px 34px 28px;
+  }
+
+  .ov-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .ov-name {
+    font-size: 36px;
+    font-weight: 800;
+    color: #1E293B;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: #EFF6FF;
+    border: 1.8px solid #93C5FD;
+    color: #1D4ED8;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .bar-track {
+    margin: 24px 0 22px;
+    width: 100%;
+    height: 22px;
+    background: #E5E7EB;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  .ov-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 28px;
+    color: #334155;
+  }
+
+  .ov-bottom strong {
+    color: #1E293B;
+    font-weight: 800;
+  }
+
+  .ov-sep {
+    color: #94A3B8;
+    margin: 0 10px;
+  }
+
+  .overview-note {
+    margin-top: 50px;
+    max-width: 890px;
+  }
+{% endblock %}
+
+{% block content %}
+  <h1 class="page-title">跨境价差笔记</h1>
+  <div class="page-subtitle">{{ meta.issue_no }} · 白银 × 铜 × 铂 · {{ meta.window_label }}</div>
+
+  <div class="section-wrap">
+    <div class="highlight-heading">{{ section_title }}</div>
+  </div>
+
+  <div class="overview-cards">
+    {% for c in cards %}
+    <div class="card ov-card">
+      <div class="ov-top">
+        <div class="ov-name">{{ c.title }}</div>
+        <div class="status-pill">{{ c.status_pill }}</div>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width: {{ c.percentile }}%; background: {{ c.bar_color }};"></div>
+      </div>
+      <div class="ov-bottom">
+        <div>
+          进口 <strong>{{ c.import_str }}</strong><span class="ov-sep">|</span>出口 <strong>{{ c.export_str }}</strong> {{ c.unit_short }}
+        </div>
+        <div>进口分位 <strong>{{ c.percentile }}%</strong></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="handwritten-note overview-note">
+    {% for line in note_lines %}
+      <div>{{ line }}</div>
+    {% endfor %}
+  </div>
+{% endblock %}
