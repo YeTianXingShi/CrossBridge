@@ -48,7 +48,7 @@ def generate_post_draft(
 
     md = f"""# 跨境价差笔记 {meta['issue_no']}（{meta['display_date']}）｜沪铜回归复盘沉淀，铂金高位续留观察
 
-> 配图顺序建议：`01_概览.png` → `02_白银.png` → `03_铜.png` → `04_铂.png` → `05_复盘.png` → `06_今天变了什么.png`
+> 配图顺序建议：`01_overview.png`（概览）→ `02_silver.png`（白银）→ `03_copper.png`（铜）→ `04_platinum.png`（铂）→ `05_review.png`（复盘）→ `06_marginal.png`（今天变了什么）
 
 ---
 

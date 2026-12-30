@@ -2,7 +2,8 @@
 """CrossBridge 主入口 CLI。
 
 常用命令：
-    python3 run.py render --date 2026-12-30       # 清洗 Excel + 生成 6 张高清图 + 公众号配文草稿
+    python3 run.py render --date 2026-12-30       # 清洗 Excel + 生成 6 张高清图 + 配文草稿 + 跨平台纯净 ZIP
+    python3 run.py pack --date 2026-12-30         # 单独重新打包 Windows/macOS 通用纯净 ZIP（不含 __MACOSX）
     python3 run.py fetch-stocks --date 2026-12-30 # 实时抓取上期所/广期所/CME 最新仓单数据
     python3 run.py init-daily --date 2026-12-31 --issue No.004 --excel data/raw/白银、铜、铂_境内外日线价差12.31.xlsx
 """
@@ -18,7 +19,7 @@ import yaml
 from src.fetchers.stocks import fetch_latest_exchange_stocks
 from src.loader import load_and_clean_excel, save_cleaned_snapshot
 from src.post_writer import generate_post_draft
-from src.renderer import fmt_signed, render_all_slides
+from src.renderer import fmt_signed, pack_delivery_zip, render_all_slides
 
 ROOT = Path(__file__).resolve().parent
 
@@ -171,7 +172,7 @@ def cmd_render(args: argparse.Namespace) -> None:
     snapshot_path = save_cleaned_snapshot(
         series_map, ROOT / "data/cleaned" / f"{args.date}.json"
     )
-    print(f"[1/3] 数据清洗完成 -> {snapshot_path}")
+    print(f"[1/4] 数据清洗完成 -> {snapshot_path}")
     for key in ("silver", "copper", "platinum"):
         s = series_map[key]
         print(
@@ -191,7 +192,7 @@ def cmd_render(args: argparse.Namespace) -> None:
         device_scale_factor=args.scale,
         keep_html=args.keep_html,
     )
-    print(f"[2/3] 效果图渲染完成（共 {len(png_paths)} 张）-> {output_dir}")
+    print(f"[2/4] 效果图渲染完成（共 {len(png_paths)} 张）-> {output_dir}")
     for p in png_paths:
         print(f"      - {p.name}")
 
@@ -202,7 +203,20 @@ def cmd_render(args: argparse.Namespace) -> None:
         ledger_cfg=ledger_cfg,
         series_map=series_map,
     )
-    print(f"[3/3] 公众号配文草稿已生成 -> {post_path}")
+    print(f"[3/4] 公众号配文草稿已生成 -> {post_path}")
+
+    # 4. 生成 Windows / macOS 跨平台纯净 ZIP（无 __MACOSX / .DS_Store / 文件名乱码）
+    delivery_files = [*png_paths, output_dir / "preview.html", post_path]
+    zip_path = pack_delivery_zip(output_dir, include_files=delivery_files)
+    print(f"[4/4] 跨平台交付 ZIP 已生成 -> {zip_path}（可直接发给 Windows/macOS 同事）")
+
+
+def cmd_pack(args: argparse.Namespace) -> None:
+    output_dir = ROOT / "output" / args.date
+    if not output_dir.is_dir():
+        raise SystemExit(f"未找到输出目录：{output_dir}，请先执行 render。")
+    zip_path = pack_delivery_zip(output_dir, zip_path=Path(args.out) if args.out else None)
+    print(f"跨平台交付 ZIP 已生成 -> {zip_path}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -220,12 +234,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_init.add_argument("--force", action="store_true", help="覆盖已存在的每日配置")
     p_init.set_defaults(func=cmd_init_daily)
 
-    p_render = sub.add_parser("render", help="清洗数据并渲染 6 张高清卡片 + 公众号配文草稿")
+    p_render = sub.add_parser("render", help="清洗数据并渲染 6 张高清卡片 + 公众号配文草稿 + 跨平台 ZIP")
     p_render.add_argument("--date", required=True, help="目标日期 YYYY-MM-DD")
     p_render.add_argument("--excel", default=None, help="可选：覆盖配置中的 Excel 路径")
     p_render.add_argument("--scale", type=int, default=1, help="渲染倍率（默认 1 输出标准 1080×1440；设 2 可输出 2160×2880）")
     p_render.add_argument("--keep-html", action="store_true", help="调试用：将中间 HTML 保存到 output/<date>/_html/")
     p_render.set_defaults(func=cmd_render)
+
+    p_pack = sub.add_parser("pack", help="将指定日期的 output 目录打包为 Windows/macOS 通用纯净 ZIP")
+    p_pack.add_argument("--date", required=True, help="目标日期 YYYY-MM-DD")
+    p_pack.add_argument("--out", default=None, help="可选：自定义输出 ZIP 路径（默认 output/<date>.zip）")
+    p_pack.set_defaults(func=cmd_pack)
 
     return parser
 

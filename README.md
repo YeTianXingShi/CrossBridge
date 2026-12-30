@@ -9,7 +9,7 @@ CrossBridge/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
-├── run.py                         # 主入口 CLI（fetch-stocks / init-daily / render）
+├── run.py                         # 主入口 CLI（fetch-stocks / init-daily / render / pack）
 ├── config/
 │   ├── commodities.yaml           # 三品种元数据、配色、单位、Phase 2 价差公式参数占位
 │   └── review_ledger.yaml         # 持久化分品种合规复盘台账（自动累积渲染至第 5 页）
@@ -45,11 +45,11 @@ python3 run.py init-daily --date 2026-12-31 --issue No.004
 ```
 随后按需微调 `data/daily/2026-12-31.yaml` 中的锚点、手写笔记和日历；若某品种完成新的模型回归周期，在 `config/review_ledger.yaml` 对应品种下追加一行记录。
 
-### 3. 一键渲染 6 张高清卡片 + 公众号配文草稿
+### 3. 一键渲染 6 张高清卡片 + 公众号配文草稿 + 跨平台交付 ZIP
 ```bash
 python3 run.py render --date 2026-12-30
 ```
-输出目录：`output/2026-12-30/`（含 `01_概览.png` 至 `06_今天变了什么.png`、`preview.html`、`post_draft.md`）。
+输出目录：`output/2026-12-30/`（含纯 ASCII 命名的 `01_overview.png` 至 `06_marginal.png`、`preview.html`、`post_draft.md`），并自动生成跨平台纯净压缩包 `output/2026-12-30.zip`（不含 `__MACOSX/`、`.DS_Store`、`._*`，可直接发给 Windows/macOS 同事，避免文件名乱码）。如需单独重打包可运行 `python3 run.py pack --date 2026-12-30`。
 
 ## 三、合规表述设计
 - 全套卡片及配文严格遵循证券期货公开传播合规口径：使用「模型异动锚点」「理论收敛」「模拟推演 · 非投资建议」替代「开仓/平仓/盈利/买卖信号」等高风险词汇。

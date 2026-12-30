@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+import unicodedata
+import zipfile
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
@@ -215,8 +217,9 @@ def render_all_slides(
     anchors_cfg = daily_cfg.get("anchors", {})
     notes_cfg = daily_cfg.get("commodity_notes", {})
 
-    # 准备 6 张卡片的模板与上下文
-    slide_specs: list[tuple[str, str, dict[str, Any]]] = []
+    # 准备 6 张卡片的模板与上下文：(文件名, 中文展示名, 模板名, 上下文)
+    # 文件名统一使用纯 ASCII，彻底杜绝 macOS 压缩到 Windows 解压时的文件名乱码及 preview.html 断链问题
+    slide_specs: list[tuple[str, str, str, dict[str, Any]]] = []
 
     # Slide 1: 总览
     overview_cards = []
@@ -237,7 +240,8 @@ def render_all_slides(
 
     slide_specs.append(
         (
-            "01_概览.png",
+            "01_overview.png",
+            "01 概览",
             "slide_01_overview.html",
             {
                 "meta": meta,
@@ -251,10 +255,10 @@ def render_all_slides(
     )
 
     # Slides 2–4: 白银 / 铜 / 铂
-    for filename, key in (
-        ("02_白银.png", "silver"),
-        ("03_铜.png", "copper"),
-        ("04_铂.png", "platinum"),
+    for filename, display_label, key in (
+        ("02_silver.png", "02 白银", "silver"),
+        ("03_copper.png", "03 铜", "copper"),
+        ("04_platinum.png", "04 铂", "platinum"),
     ):
         s = series_map[key]
         c_anchors = anchors_cfg.get(key, [])
@@ -264,6 +268,7 @@ def render_all_slides(
         slide_specs.append(
             (
                 filename,
+                display_label,
                 "slide_commodity.html",
                 {
                     "meta": meta,
@@ -285,7 +290,8 @@ def render_all_slides(
     review_cards = _build_review_context(ledger_cfg, series_map)
     slide_specs.append(
         (
-            "05_复盘.png",
+            "05_review.png",
+            "05 复盘",
             "slide_05_review.html",
             {
                 "meta": meta,
@@ -301,7 +307,8 @@ def render_all_slides(
     marginal_cfg = daily_cfg["marginal"]
     slide_specs.append(
         (
-            "06_今天变了什么.png",
+            "06_marginal.png",
+            "06 今天变了什么",
             "slide_06_marginal.html",
             {
                 "meta": meta,
@@ -313,16 +320,17 @@ def render_all_slides(
     )
 
     # 组装全部 HTML 字符串（默认内存渲染，仅 keep_html=True 时落盘供调试）
-    render_jobs: list[tuple[str, Path]] = []
-    for png_name, tpl_name, ctx in slide_specs:
+    render_jobs: list[tuple[str, Path, str]] = []
+    for png_name, display_label, tpl_name, ctx in slide_specs:
         html_str = env.get_template(tpl_name).render(**ctx)
         if keep_html:
             html_path = html_cache_dir / f"{Path(png_name).stem}.html"
             html_path.write_text(html_str, encoding="utf-8")
-        render_jobs.append((html_str, output_dir / png_name))
+        render_jobs.append((html_str, output_dir / png_name, display_label))
 
     # 使用本地 Chrome（优先）或 Playwright Chromium 截图
     rendered_paths: list[Path] = []
+    rendered_meta: list[tuple[Path, str]] = []
     with sync_playwright() as p:
         try:
             browser = p.chromium.launch(channel="chrome", headless=True)
@@ -335,18 +343,19 @@ def render_all_slides(
         )
         page = context.new_page()
 
-        for html_str, png_path in render_jobs:
+        for html_str, png_path, display_label in render_jobs:
             page.set_content(html_str, wait_until="load")
             page.evaluate("document.fonts && document.fonts.ready")
             page.screenshot(path=str(png_path), full_page=False)
             rendered_paths.append(png_path)
+            rendered_meta.append((png_path, display_label))
 
         browser.close()
 
-    # 生成一屏六图总览页 preview.html
+    # 生成一屏六图总览页 preview.html（Windows/macOS 字体兼容）
     preview_items = "\n".join(
-        f'<figure><img src="{p.name}" alt="{p.stem}" /><figcaption>{p.name}</figcaption></figure>'
-        for p in rendered_paths
+        f'<figure><img src="{p.name}" alt="{label}" /><figcaption>{label} · {p.name}</figcaption></figure>'
+        for p, label in rendered_meta
     )
     preview_html = f"""<!doctype html>
 <html lang="zh-CN">
@@ -354,7 +363,7 @@ def render_all_slides(
 <meta charset="utf-8" />
 <title>跨境价差笔记 {meta['issue_no']} ({meta['display_date']}) 六图预览</title>
 <style>
-  body {{ margin: 0; padding: 28px; background: #1e293b; color: #f8fafc; font-family: 'PingFang SC', sans-serif; }}
+  body {{ margin: 0; padding: 28px; background: #1e293b; color: #f8fafc; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }}
   h1 {{ font-size: 22px; margin: 0 0 20px; font-weight: 600; }}
   .grid {{ display: grid; grid-template-columns: repeat(3, minmax(260px, 1fr)); gap: 22px; max-width: 1400px; margin: 0 auto; }}
   figure {{ margin: 0; background: #0f172a; padding: 12px; border-radius: 12px; }}
@@ -370,3 +379,49 @@ def render_all_slides(
     (output_dir / "preview.html").write_text(preview_html, encoding="utf-8")
 
     return rendered_paths
+
+
+def _is_ignored_pack_file(path: Path) -> bool:
+    """过滤 macOS 元数据垃圾及临时调试文件，避免混入跨平台交付包。"""
+    name = path.name
+    if name in (".DS_Store", "__MACOSX", "_html"):
+        return True
+    if name.startswith(".") or name.startswith("._"):
+        return True
+    if path.suffix.lower() in (".zip", ".tmp"):
+        return True
+    return False
+
+
+def pack_delivery_zip(
+    output_dir: Path,
+    zip_path: Path | None = None,
+    include_files: list[Path] | None = None,
+) -> Path:
+    """将当日交付目录打包为 Windows / macOS 跨平台纯净 ZIP。
+
+    - 不含 `__MACOSX/`、`.DS_Store`、`._*` AppleDouble 隐藏文件；
+    - 所有路径统一 NFC 规范化，非 ASCII 名称自动标记 ZIP UTF-8 位（0x800），杜绝 Windows 解压乱码。
+    """
+    target_zip = zip_path or (output_dir.parent / f"{output_dir.name}.zip")
+    target_zip.parent.mkdir(parents=True, exist_ok=True)
+
+    if include_files is not None:
+        files = [p for p in include_files if p.is_file() and not _is_ignored_pack_file(p)]
+    else:
+        files = sorted(
+            p for p in output_dir.iterdir() if p.is_file() and not _is_ignored_pack_file(p)
+        )
+
+    folder_name = unicodedata.normalize("NFC", output_dir.name)
+    with zipfile.ZipFile(target_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for file_path in files:
+            arcname = unicodedata.normalize("NFC", f"{folder_name}/{file_path.name}")
+            info = zipfile.ZipInfo.from_file(file_path, arcname=arcname)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            if not arcname.isascii():
+                info.flag_bits |= 0x800
+            zf.writestr(info, file_path.read_bytes())
+
+    return target_zip
