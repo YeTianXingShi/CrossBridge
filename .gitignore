@@ -11,7 +11,9 @@ venv/
 .pytest_cache/
 *.egg-info/
 
-# Build / debug artifacts
-output/*/_html/
-output/*.zip
+# Local raw data & rendered outputs (do not commit)
+data/raw/
+output/
+
+# Temp files
 *.tmp
