@@ -30,12 +30,48 @@ def fmt_abs(val: float, decimals: int = 0) -> str:
     return f"{rounded:,.{decimals}f}"
 
 
+def _resolve_record_tone(rec: dict[str, Any], status: str) -> str:
+    """判定单笔复盘记录的配色语义（与第 6 页红涨绿跌统一）。
+
+    返回值：
+      - "gain"      : 红色（收敛笔正向回归 / 赚钱）
+      - "loss"      : 绿色（收敛笔负向偏离 / 亏钱）
+      - "observing" : 黄色（观察中）
+      - "empty"     : 灰色（持平 / 无记录）
+    """
+    explicit = str(rec.get("outcome") or rec.get("tone") or "").strip().lower()
+    if explicit in ("gain", "profit", "positive", "red"):
+        return "gain"
+    if explicit in ("loss", "negative", "green"):
+        return "loss"
+    if explicit in ("observing", "amber", "yellow"):
+        return "observing"
+    if explicit in ("empty", "neutral", "flat", "gray"):
+        return "empty"
+
+    if status == "observing":
+        return "observing"
+
+    conv_pts = rec.get("convergence_points")
+    if conv_pts is not None:
+        val = float(conv_pts)
+        if val > 0:
+            return "gain"
+        if val < 0:
+            return "loss"
+        return "empty"
+
+    if status in ("loss", "diverged", "stopped"):
+        return "loss"
+    return "gain"
+
+
 def _build_review_context(
     ledger_cfg: dict[str, Any],
     series_map: dict[str, CommoditySeries],
 ) -> list[dict[str, Any]]:
     """把持久化台账与当日最新价差融合，生成第 5 页分品种卡片数据。"""
-    order = ["copper", "platinum", "silver"]
+    order = ["silver", "copper", "platinum"]
     cards: list[dict[str, Any]] = []
     ledger_commodities = ledger_cfg.get("commodities", {})
 
@@ -46,14 +82,24 @@ def _build_review_context(
         formatted_rows: list[dict[str, Any]] = []
         converged_count = 0
         observing_count = 0
+        gain_count = 0
+        loss_count = 0
+        net_convergence = 0.0
 
         for rec in raw_records:
             dec = int(rec.get("decimals", s.decimals))
             status = rec.get("status", "observing")
-            if status == "converged":
-                converged_count += 1
-            else:
+            tone = _resolve_record_tone(rec, status)
+            unit_str = rec.get("unit", s.unit_short)
+
+            if status == "observing":
                 observing_count += 1
+            else:
+                converged_count += 1
+                if tone == "gain":
+                    gain_count += 1
+                elif tone == "loss":
+                    loss_count += 1
 
             start_str = fmt_signed(float(rec["start_spread"]), dec)
             if rec.get("end_spread") is not None:
@@ -62,43 +108,65 @@ def _build_review_context(
                 end_str = f"现 {fmt_signed(s.latest_import, dec)}"
 
             if rec.get("convergence_points") is not None:
-                conv_str = f"{fmt_abs(float(rec['convergence_points']), dec)} {rec.get('unit', s.unit_short)}"
+                conv_val = float(rec["convergence_points"])
+                if tone == "loss" and conv_val > 0:
+                    conv_val = -abs(conv_val)
+                elif tone == "gain" and conv_val < 0:
+                    conv_val = abs(conv_val)
+                if status != "observing":
+                    net_convergence += conv_val
+                conv_str = f"{fmt_signed(conv_val, dec)} {unit_str}"
             else:
                 # 观察中：展示当前价差相对起始锚点的变化（附单位）
                 delta = float(rec["start_spread"]) - s.latest_import
-                unit_str = rec.get("unit", s.unit_short)
-                conv_str = (
-                    f"回落 {fmt_abs(delta, dec)} {unit_str}"
-                    if delta > 0
-                    else f"扩宽 {fmt_abs(delta, dec)} {unit_str}"
-                )
+                rounded_delta = round(delta, dec)
+                if rounded_delta > 0:
+                    conv_str = f"回落 {fmt_abs(delta, dec)} {unit_str}"
+                elif rounded_delta < 0:
+                    conv_str = f"扩宽 {fmt_abs(delta, dec)} {unit_str}"
+                else:
+                    conv_str = f"持平 {fmt_abs(0.0, dec)} {unit_str}"
+
+            default_status_label = (
+                "观察中"
+                if status == "observing"
+                else ("已收敛" if status == "converged" else "已结束")
+            )
 
             formatted_rows.append(
                 {
                     "contract_pair": rec["contract_pair"],
                     "period": f"{rec['start_label']} → {rec['end_label']}"
-                    if status == "converged"
+                    if status != "observing"
                     else f"{rec['start_label']} 起",
                     "holding_days": rec.get("holding_days", ""),
                     "start_spread": start_str,
                     "end_spread": end_str,
                     "convergence_str": conv_str,
-                    "unit": rec.get("unit", s.unit_short),
+                    "unit": unit_str,
                     "status": status,
-                    "status_label": rec.get("status_label", "已收敛" if status == "converged" else "观察中"),
+                    "tone": tone,
+                    "status_label": rec.get("status_label", default_status_label),
                     "summary": rec.get("summary", ""),
                 }
             )
 
         if converged_count > 0:
             pill = f"已收敛 {converged_count} 笔" + (f" · 观察中 {observing_count} 笔" if observing_count else "")
-            pill_tone = "converged"
+            if net_convergence > 0 or (net_convergence == 0 and gain_count > loss_count):
+                pill_tone = "gain"
+            elif net_convergence < 0 or (net_convergence == 0 and loss_count > gain_count):
+                pill_tone = "loss"
+            else:
+                pill_tone = "empty"
         elif observing_count > 0:
             pill = f"观察中 {observing_count} 笔"
             pill_tone = "observing"
         else:
-            pill = "暂无已收敛记录"
+            pill = "暂无记录"
             pill_tone = "empty"
+
+        latest_summary = next((r["summary"] for r in reversed(formatted_rows) if r["summary"]), "")
 
         cards.append(
             {
@@ -111,6 +179,7 @@ def _build_review_context(
                 "pill": pill,
                 "pill_tone": pill_tone,
                 "rows": formatted_rows,
+                "summary": latest_summary,
                 "empty_hint": lcfg.get("empty_hint", "暂无历史模型回归记录。"),
                 "latest_import_str": f"{fmt_signed(s.latest_import, s.decimals)} {s.unit_short}",
                 "latest_percentile": s.import_percentile,

@@ -1,8 +1,18 @@
-# 持久化分品种合规复盘台账
+# 持久化分品种合规复盘台账（按白银 → 铜 → 铂顺序展示，与全套卡片统一）
 # 遵循证监会合规表述口径：仅记录历史模型锚点触发与价差回归过程，不使用“开仓/平仓/实盘收益”等字眼。
+# 配色规则（与第 6 页「今天变了什么」红涨绿跌口径统一）：
+#   - 收敛笔正向回归（convergence_points > 0，或显式 outcome: gain）→ 红色
+#   - 收敛笔负向偏离（convergence_points < 0，或显式 outcome: loss）→ 绿色
+#   - 观察中（status: observing）→ 黄色
+#   - 暂无记录（records: []）→ 灰色
 # 今后任一品种完成新的回归周期或进入观察期，直接在对应品种 records 中追加条目即可自动渲染至第 5 页。
 
 commodities:
+  silver:
+    display_name: 白银 · 进口价差观察台账
+    empty_hint: "当前处于无套利观察区间（12.30 进口 -156 元/kg），暂未触发模型锚点；后续完成回归将分栏归档于此。"
+    records: []
+
   copper:
     display_name: 沪铜 · 进口价差回归台账
     empty_hint: 暂无历史模型回归记录。
@@ -20,7 +30,7 @@ commodities:
         convergence_points: 1040.211
         unit: 元/吨
         decimals: 0
-        status: converged      # converged | observing
+        status: converged      # converged | observing（可选 outcome: gain | loss，留空按 convergence_points 正负判定）
         status_label: 已收敛
         summary: "12.28 进口溢价触及模型锚点，次日回落至负区间完成回归；12.30 回弹至 +69 元/吨。"
 
@@ -44,8 +54,3 @@ commodities:
         status: observing
         status_label: 观察中
         summary: "12.28 进口端锚点（+6.7 元/g）续留跟踪中，12.30 回升至 +6.2 元/g（分位 84%）。"
-
-  silver:
-    display_name: 白银 · 进口价差观察台账
-    empty_hint: "当前处于无套利观察区间（12.30 进口 -156 元/kg），暂未触发模型锚点；后续完成回归将分栏归档于此。"
-    records: []

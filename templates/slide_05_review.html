@@ -70,10 +70,17 @@
     font-weight: 700;
   }
 
-  .ledger-pill.converged {
-    background: #ECFDF5;
-    border: 1.6px solid #6EE7B7;
-    color: #047857;
+  /* 语义配色与第 6 页「今天变了什么」统一：红(正向/赚钱) · 绿(负向/亏钱) · 黄(观察中) · 灰(暂无记录) */
+  .ledger-pill.gain {
+    background: #FEF2F2;
+    border: 1.6px solid #FCA5A5;
+    color: #DC2626;
+  }
+
+  .ledger-pill.loss {
+    background: #F0FDF4;
+    border: 1.6px solid #86EFAC;
+    color: #15803D;
   }
 
   .ledger-pill.observing {
@@ -139,14 +146,26 @@
   }
 
   .conv-val {
-    color: #0D9488;
     font-weight: 800;
     font-size: 24px;
+    white-space: nowrap;
   }
 
-  .obs-val {
+  .conv-val.gain {
+    color: #DC2626;
+  }
+
+  .conv-val.loss {
+    color: #16A34A;
+  }
+
+  .conv-val.observing {
     color: #D97706;
-    font-weight: 800;
+    font-size: 22px;
+  }
+
+  .conv-val.empty {
+    color: #64748B;
     font-size: 22px;
   }
 
@@ -156,9 +175,15 @@
     border-radius: 999px;
     font-size: 19px;
     font-weight: 700;
+    white-space: nowrap;
   }
 
-  .tag-status.converged {
+  .tag-status.gain {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+
+  .tag-status.loss {
     background: #DCFCE7;
     color: #15803D;
   }
@@ -166,6 +191,11 @@
   .tag-status.observing {
     background: #FEF3C7;
     color: #B45309;
+  }
+
+  .tag-status.empty {
+    background: #F1F5F9;
+    color: #64748B;
   }
 
   .row-summary {
@@ -177,10 +207,6 @@
     font-size: 21px;
     line-height: 1.5;
     color: #334155;
-  }
-
-  .row-summary.amber {
-    border-left-color: #D97706;
   }
 
   .empty-box {
@@ -253,18 +279,18 @@
               <td class="num">{{ r.start_spread }}</td>
               <td class="num">{{ r.end_spread }}</td>
               <td class="num">
-                <span class="{% if r.status == 'converged' %}conv-val{% else %}obs-val{% endif %}">{{ r.convergence_str }}</span>
+                <span class="conv-val {{ r.tone }}">{{ r.convergence_str }}</span>
               </td>
               <td style="text-align: right;">
-                <span class="tag-status {{ r.status }}">{{ r.status_label }}</span>
+                <span class="tag-status {{ r.tone }}">{{ r.status_label }}</span>
               </td>
             </tr>
             {% endfor %}
           </tbody>
         </table>
-        {% if c.rows[0].summary %}
-          <div class="row-summary {% if c.key == 'platinum' %}amber{% endif %}">
-            {{ c.rows[0].summary }}
+        {% if c.summary %}
+          <div class="row-summary" style="border-left-color: {{ c.bar_color }};">
+            {{ c.summary }}
           </div>
         {% endif %}
       {% else %}

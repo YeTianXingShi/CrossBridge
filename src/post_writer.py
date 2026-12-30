@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from src.loader import CommoditySeries
-from src.renderer import fmt_abs, fmt_signed
+from src.renderer import fmt_signed
 
 
 def generate_post_draft(
@@ -34,16 +34,16 @@ def generate_post_draft(
 
     review_block = ""
     if latest_cu_rec:
-        conv_pts = fmt_abs(float(latest_cu_rec["convergence_points"]), int(latest_cu_rec.get("decimals", 0)))
+        conv_pts = fmt_signed(float(latest_cu_rec["convergence_points"]), int(latest_cu_rec.get("decimals", 0)))
         start_s = fmt_signed(float(latest_cu_rec["start_spread"]), int(latest_cu_rec.get("decimals", 0)))
         end_s = fmt_signed(float(latest_cu_rec["end_spread"]), int(latest_cu_rec.get("decimals", 0)))
         review_block = (
             f"### 本期模型复盘亮点（详见图 5）\n"
+            f"- **白银（{ag.far_contract}）**：当前进口价差 `{fmt_signed(ag.latest_import, ag.decimals)} {ag.unit_short}`，继续维持无套利观察期（暂无记录）。\n"
             f"- **沪铜（{latest_cu_rec['contract_pair']}）**：`{latest_cu_rec['start_label']}` 进口价差触及 `{start_s} {latest_cu_rec['unit']}` 模型锚点，"
             f"`{latest_cu_rec['end_label']}` 回落至 `{end_s} {latest_cu_rec['unit']}`，单日完成约 **{conv_pts} {latest_cu_rec['unit']}** 理论回归；"
             f"今日（{meta['display_date']}）小幅回弹至 `{fmt_signed(cu.latest_import, cu.decimals)} {cu.unit_short}`。\n"
             f"- **铂金（{pt.far_contract}）**：`12.28` 高位锚点续留观察中，今日进口价差回升至 `{fmt_signed(pt.latest_import, pt.decimals)} {pt.unit_short}`（近 3 月分位 `{pt.import_percentile}%`）。\n"
-            f"- **白银（{ag.far_contract}）**：当前进口价差 `{fmt_signed(ag.latest_import, ag.decimals)} {ag.unit_short}`，继续维持无套利观察期。\n"
         )
 
     md = f"""# 跨境价差笔记 {meta['issue_no']}（{meta['display_date']}）｜沪铜回归复盘沉淀，铂金高位续留观察
